@@ -1,0 +1,51 @@
+# 音频转写 Skill 配置文件
+
+# 转写配置
+transcription:
+  model_size: "tiny"  # tiny/base/small/medium/large-v3（默认使用 tiny，速度更快）
+  compute_type: "int8"  # int8 更快，float16 更准
+  language: "zh"       # zh/en/ja/ko/auto
+  vad_filter: true     # 启用语音活动检测
+
+# 说话人识别配置
+diarization:
+  min_speakers: 2      # 最少说话人数量
+  max_speakers: 10     # 最多说话人数量
+
+# 音频预处理配置
+audio:
+  sample_rate: 16000   # 目标采样率
+  channels: 1          # 单声道
+  format: "wav"        # 输出格式
+
+# 输出配置
+output:
+  transcript: true     # 生成逐字稿
+  summary: true        # 生成摘要
+  format: "markdown"   # 输出格式
+  timestamp_format: "HH:MM:SS"
+
+# 说话人标注配置
+speaker_labels:
+  auto_label: false    # 是否自动标注
+  label_file: "speakers.json"
+  # 说话人映射示例:
+  # {
+  #   "SPEAKER_00": "张总",
+  #   "SPEAKER_01": "李经理"
+  # }
+
+# AI 摘要配置
+ai_summary:
+  interactive: true    # 交互式模式：逐字稿生成后询问是否生成摘要
+  provider: "anthropic"
+  model: "claude-sonnet-4-20250514"
+  api_key_env: "ANTHROPIC_API_KEY"
+  max_tokens: 4000
+  temperature: 0.3
+
+# 批量处理配置
+batch:
+  parallel: false      # 是否并行处理
+  max_workers: 1
+  skip_existing: true  # 跳过已处理的文件

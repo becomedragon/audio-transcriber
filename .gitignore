@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Sensitive data
+*.env
+.env
+*.log
+*.cache
+
+# Audio processing temp files
+*_processed.wav
+*_processed.json
+*_transcription.json
+*_speakers.json
+*_merged.json
+
+# Test outputs
+*_逐字稿.md
+*_纪要.md
+test_*.md
+
+# HuggingFace cache
+.cache/
+
+# Model files (if downloaded locally)
+models/
+*.bin
+*.pt
+*.pth
